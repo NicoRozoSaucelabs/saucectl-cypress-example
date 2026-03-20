@@ -16,20 +16,64 @@ cypress:
 # Controls what files are available in the context of a test run (unless explicitly excluded by .sauceignore).
 rootDir: ./
 suites:
-  - name: "Chrome on Windows"
-    browser: "chrome"
-    platformName: "Windows 11"
-    screenResolution: "1920x1080" # (optional)
-    shard: spec # (optional) Allocate one VM per spec for a high degree of parallelism.
-    config:
-      specPattern: ["cypress/e2e/**/*.*"] # Cypress native glob support.
-  - name: "Firefox on Mac"
-    browser: "firefox"
-    browserVersion: "latest"
-    shard: spec
-    platformName: "macOS 12"
-    config:
-      specPattern: ["cypress/e2e/**/*.*"]
+ 
+  # --- macOS Suites ---
+- name: "Chrome on Mac"
+  browser: "chrome"
+  platformName: "macOS 13"
+  shard: spec
+  config:
+    specPattern: ["cypress/e2e/**/*.*"]
+
+- name: "Firefox on Mac"
+  browser: "firefox"
+  platformName: "macOS 13"
+  shard: spec
+  config:
+    specPattern: ["cypress/e2e/**/*.*"]
+
+- name: "Edge on Mac"
+  browser: "microsoftedge"
+  platformName: "macOS 13"
+  shard: spec
+  config:
+    specPattern: ["cypress/e2e/**/*.*"]
+
+- name: "Webkit on Mac"
+  browser: "webkit"
+  platformName: "macOS 13"
+  shard: spec
+  config:
+    specPattern: ["cypress/e2e/**/*.*"]
+
+# --- Windows Suites ---
+- name: "Chrome on Windows"
+  browser: "chrome"
+  platformName: "Windows 11"
+  shard: spec
+  config:
+    specPattern: ["cypress/e2e/**/*.*"]
+
+- name: "Firefox on Windows"
+  browser: "firefox"
+  platformName: "Windows 11"
+  shard: spec
+  config:
+    specPattern: ["cypress/e2e/**/*.*"]
+
+- name: "Edge on Windows"
+  browser: "microsoftedge"
+  platformName: "Windows 11"
+  shard: spec
+  config:
+    specPattern: ["cypress/e2e/**/*.*"]
+
+- name: "Webkit on Windows"
+  browser: "webkit"
+  platformName: "Windows 11"
+  shard: spec
+  config:
+    specPattern: ["cypress/e2e/**/*.*"]
 
 # Controls what artifacts to fetch when the suites have finished.
 artifacts:

@@ -7,6 +7,8 @@ module.exports = defineConfig({
     tmsPrefix: 'https://some.testrail.instance/path/suite/caseID-',
   },
   e2e: {
+    // viewportWidth: 1280,
+    // viewportHeight: 960,
     setupNodeEvents(on, config) {
       allureCypress(on, {
         resultsDir: './allure-results',
